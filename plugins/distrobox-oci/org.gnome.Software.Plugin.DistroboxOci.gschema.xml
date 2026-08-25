@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Le plugin distrobox-oci ne stocke plus l'URL du registre lui-même : les
+  registres sont découverts depuis la configuration Podman de l'hôte
+  (containers-registries.conf(5) : [[registry]] + unqualified-search-registries,
+  voir gs-distrobox-oci-podman-registries.c et CLAUDE.md §4.4). Ce qui reste à
+  retenir côté plugin, c'est lesquels sont actifs — deux modes, sélectionnés
+  par all-registries-disabled (voir is_registry_url_enabled() dans
+  gs-plugin-distrobox-oci.c) :
+    - par défaut (all-registries-disabled=false) : liste noire
+      (disabled-registries), tout registre découvert est actif sauf ceux
+      listés ;
+    - all-registries-disabled=true : liste blanche (enabled-registries),
+      tout registre découvert est inactif sauf ceux listés — utile pour
+      restreindre le store à un sous-ensemble précis (ex. seulement le
+      registre local de dev, aucun des registres publics de recherche courte
+      ramenés par §4.4) sans toucher à la config Podman elle-même.
+-->
+<schemalist>
+  <schema id="org.gnome.Software.Plugin.DistroboxOci" path="/org/gnome/software/plugins/distrobox-oci/">
+    <key name="all-registries-disabled" type="b">
+      <default>false</default>
+      <summary>Tous les registres désactivés par défaut</summary>
+      <description>Si vrai, bascule en liste blanche : tout registre découvert via Podman est désactivé sauf ceux listés dans enabled-registries. Si faux (par défaut), comportement en liste noire : tout registre découvert est actif sauf ceux listés dans disabled-registries.</description>
+    </key>
+    <key name="disabled-registries" type="as">
+      <default>[]</default>
+      <summary>Registres désactivés (mode liste noire)</summary>
+      <description>URLs (avec schéma, ex. "https://docker.io") des registres découverts via la configuration Podman que l'utilisateur a désactivés depuis le dialogue « Dépôts logiciels » de GNOME Software (CLAUDE.md §4.4/tasks/07). Ignorée si all-registries-disabled est vrai. Vide par défaut : tout registre découvert est actif tant qu'il n'a pas été désactivé explicitement.</description>
+    </key>
+    <key name="enabled-registries" type="as">
+      <default>[]</default>
+      <summary>Registres activés (mode liste blanche)</summary>
+      <description>URLs (avec schéma, ex. "http://localhost:8080") des seuls registres découverts via la configuration Podman à activer, prise en compte uniquement si all-registries-disabled est vrai — tous les autres registres découverts restent alors désactivés. Vide par défaut.</description>
+    </key>
+  </schema>
+</schemalist>
