@@ -13,6 +13,9 @@ subdir('dummy')
 subdir('fedora-langpacks')
 subdir('fedora-pkgdb-collections')
 
+if get_option('distrobox_oci')
+  subdir('distrobox-oci')
+endif
 if get_option('dkms')
   subdir('dkms')
 endif

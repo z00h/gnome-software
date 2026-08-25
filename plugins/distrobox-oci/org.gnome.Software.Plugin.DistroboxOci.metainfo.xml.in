@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>org.gnome.Software.Plugin.DistroboxOci</id>
+  <extends>org.gnome.Software.desktop</extends>
+  <name>Distrobox OCI Support</name>
+  <summary>Install applications packaged as OCI images via distrobox</summary>
+  <description>
+    <p>
+      Lets GNOME Software discover, install and run applications distributed
+      as OCI images through distrobox. Applications run in a dedicated
+      distrobox container, not a sandbox: the container shares the host
+      home directory (read/write), the X11/Wayland display, and commonly
+      the host network. This is equivalent to running a native application
+      directly on the host, and is reported as such (arbitrary/unsandboxed
+      permissions) on each application's details page — only install
+      applications from registries and publishers you trust.
+    </p>
+  </description>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <update_contact>baptistedevaux24_at_gmail.com</update_contact>
+</component>
